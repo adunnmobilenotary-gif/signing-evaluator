@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a1a1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Job Evaluator" />
+  <title>Signing Job Evaluator, Dunn Document Services</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f7f6f3;
+      --card: #ffffff;
+      --border: #e2e0da;
+      --text: #1a1a1a;
+      --text-secondary: #666;
+      --text-tertiary: #999;
+      --accent: #1a1a1a;
+      --accent-fg: #fff;
+      --go-bg: #e8f5ee;
+      --go-border: #6bbf8e;
+      --go-text: #1a5c38;
+      --caution-bg: #fef8e7;
+      --caution-border: #e6b800;
+      --caution-text: #6b4d00;
+      --no-bg: #fdecea;
+      --no-border: #e07070;
+      --no-text: #6b1a1a;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: env(safe-area-inset-top, 0) 16px env(safe-area-inset-bottom, 24px);
+      padding-top: max(env(safe-area-inset-top, 0px), 16px);
+    }
+
+    .header {
+      padding: 8px 0 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .header .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 12px;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      color: var(--text);
+      appearance: none;
+      -webkit-appearance: none;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="number"]:focus, select:focus {
+      border-color: #999;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      margin-top: 4px;
+    }
+
+    .toggle-group { display: flex; flex-direction: column; gap: 10px; }
+
+    .toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .toggle input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .toggle-label { font-size: 14px; color: var(--text); line-height: 1.3; }
+    .toggle-sub { font-size: 12px; color: var(--text-tertiary); }
+
+    .calc-btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      background: var(--accent);
+      color: var(--accent-fg);
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      margin-bottom: 20px;
+      letter-spacing: 0.01em;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.15s;
+    }
+
+    .calc-btn:active { opacity: 0.8; }
+
+    .error {
+      font-size: 13px;
+      color: #c0392b;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      background: #fdecea;
+      border-radius: var(--radius-sm);
+      border: 1px solid #e07070;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .metric {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .metric .m-label {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .metric .m-val {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .verdict {
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      border: 1px solid;
+      margin-bottom: 10px;
+    }
+
+    .verdict.go { background: var(--go-bg); border-color: var(--go-border); }
+    .verdict.caution { background: var(--caution-bg); border-color: var(--caution-border); }
+    .verdict.no { background: var(--no-bg); border-color: var(--no-border); }
+
+    .verdict .v-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .verdict.go .v-title { color: var(--go-text); }
+    .verdict.caution .v-title { color: var(--caution-text); }
+    .verdict.no .v-title { color: var(--no-text); }
+
+    .verdict .v-detail {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .verdict.go .v-detail { color: var(--go-text); }
+    .verdict.caution .v-detail { color: var(--caution-text); }
+    .verdict.no .v-detail { color: var(--no-text); }
+
+    .note {
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .note strong { color: var(--text); }
+
+    .hidden { display: none; }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <p class="eyebrow">Dunn Document Services</p>
+    <h1>Signing Job Evaluator</h1>
+    <p>Round trip from Norman, OK, at IRS rate ($0.70/mi)</p>
+  </div>
+
+  <div class="card">
+    <p class="card-title">Location</p>
+    <div class="field">
+      <label for="quickpick">Quick pick, common destinations</label>
+      <select id="quickpick" onchange="onQuickPick()">
+        <option value="">Select a common destination...</option>
+        <option value="22">OKC Downtown (~22 mi)</option>
+        <option value="20">OKC Midtown (~20 mi)</option>
+        <option value="25">OKC Northwest (~25 mi)</option>
+        <option value="30">Edmond (~30 mi)</option>
+        <option value="38">Yukon (~38 mi)</option>
+        <option value="28">Midwest City (~28 mi)</option>
+        <option value="8">Moore (~8 mi)</option>
+        <option value="22">Mustang (~22 mi)</option>
+        <option value="42">Piedmont (~42 mi)</option>
+        <option value="35">Tuttle (~35 mi)</option>
+        <option value="35">Choctaw (~35 mi)</option>
+        <option value="45">Shawnee (~45 mi)</option>
+        <option value="50">Guthrie (~50 mi)</option>
+        <option value="28">Purcell (~28 mi)</option>
+        <option value="48">Chickasha (~48 mi)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="miles">Or enter one-way miles</label>
+      <input type="number" id="miles" placeholder="e.g. 18" min="1" step="1" oninput="onMilesInput()" />
+      <p class="hint" id="milesHint"></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="card-title">Job Details</p>
+    <div class="grid-2">
+      <div class="field">
+        <label for="signingType">Signing type</label>
+        <select id="signingType" onchange="onTypeChange()">
+          <option value="">Select...</option>
+          <option value="150">Refinance ($150)</option>
+          <option value="185">Purchase, buyer ($185)</option>
+          <option value="125">Purchase, seller ($125)</option>
+          <option value="150b">HELOC ($150)</option>
+          <option value="200">Reverse mtg, closing ($200)</option>
+          <option value="150c">Reverse mtg, app ($150)</option>
+          <option value="100">Loan modification ($100)</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="offered">Offered fee ($)</label>
+        <input type="number" id="offered" placeholder="e.g. 125" min="0" step="5" />
+      </div>
+    </div>
+    <div class="field hidden" id="otherRateField">
+      <label for="otherRate">Your standard rate for this type ($)</label>
+      <input type="number" id="otherRate" placeholder="e.g. 100" min="0" step="5" />
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="card-title">Surcharges</p>
+    <div class="toggle-group">
+      <label class="toggle">
+        <input type="checkbox" id="afterHours" />
+        <span>
+          <span class="toggle-label">After-hours signing</span>
+          <span class="toggle-sub">+$35 added to your standard rate</span>
+        </span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="rural" />
+        <span>
+          <span class="toggle-label">Rural, beyond 30 miles</span>
+          <span class="toggle-sub">+$0.70/mi for every mile over 30 one-way</span>
+        </span>
+      </label>
+    </div>
+  </div>
+
+  <p class="error hidden" id="errMsg"></p>
+
+  <button class="calc-btn" onclick="calculate()">Calculate</button>
+
+  <div id="results"></div>
+
+</div>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+
+  const IRS = 0.70;
+
+  function getRateFromValue(val) {
+    if (val === 'other') return null;
+    return parseFloat(val.replace(/[abc]/, ''));
+  }
+
+  function onQuickPick() {
+    const v = document.getElementById('quickpick').value;
+    if (v) {
+      document.getElementById('miles').value = v;
+      updateMilesHint();
+    }
+  }
+
+  function onMilesInput() {
+    document.getElementById('quickpick').value = '';
+    updateMilesHint();
+  }
+
+  function updateMilesHint() {
+    const m = parseFloat(document.getElementById('miles').value);
+    const hint = document.getElementById('milesHint');
+    if (m > 0) {
+      const rt = m * 2;
+      const cost = rt * IRS;
+      hint.textContent = 'Round trip: ' + Math.round(rt) + ' miles, mileage cost: $' + cost.toFixed(2);
+    } else {
+      hint.textContent = '';
+    }
+  }
+
+  function onTypeChange() {
+    const v = document.getElementById('signingType').value;
+    const field = document.getElementById('otherRateField');
+    field.classList.toggle('hidden', v !== 'other');
+  }
+
+  function showErr(msg) {
+    const el = document.getElementById('errMsg');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+  }
+
+  function clearErr() {
+    document.getElementById('errMsg').classList.add('hidden');
+  }
+
+  function calculate() {
+    clearErr();
+    const oneWay = parseFloat(document.getElementById('miles').value);
+    const typeVal = document.getElementById('signingType').value;
+    const offered = parseFloat(document.getElementById('offered').value);
+    const afterHours = document.getElementById('afterHours').checked;
+    const rural = document.getElementById('rural').checked;
+
+    if (!oneWay || oneWay <= 0) { showErr('Please enter one-way miles.'); return; }
+    if (!typeVal) { showErr('Please select a signing type.'); return; }
+    if (!offered || offered <= 0) { showErr('Please enter the offered fee.'); return; }
+
+    let standardRate = getRateFromValue(typeVal);
+    if (typeVal === 'other') {
+      standardRate = parseFloat(document.getElementById('otherRate').value);
+      if (!standardRate || standardRate <= 0) { showErr('Please enter your standard rate for this type.'); return; }
+    }
+
+    const roundTrip = oneWay * 2;
+    const mileageCost = roundTrip * IRS;
+    let ruralExtra = 0;
+    if (rural && oneWay > 30) {
+      ruralExtra = (oneWay - 30) * 2 * 0.70;
+    }
+    const adjStandard = standardRate + (afterHours ? 35 : 0);
+    const net = offered - mileageCost + ruralExtra;
+    const minAccept = Math.ceil(mileageCost - ruralExtra + adjStandard * 0.80);
+
+    let level, title, detail;
+    if (offered >= adjStandard) {
+      level = 'go'; title = 'Take it';
+      detail = 'Offered $' + offered + ' meets your $' + adjStandard + ' standard rate. Net after mileage: $' + net.toFixed(2) + '.';
+    } else if (offered >= adjStandard * 0.85) {
+      level = 'caution'; title = 'Acceptable, slightly below standard';
+      detail = 'Offered $' + offered + ' is within 15% of your $' + adjStandard + ' rate. Net after mileage: $' + net.toFixed(2) + '. Worth taking if the relationship justifies it.';
+    } else if (offered >= mileageCost + 50) {
+      level = 'caution'; title = 'Below standard, but covers costs';
+      detail = 'Offered $' + offered + ' covers mileage and leaves $' + (offered - mileageCost).toFixed(2) + ' net. Only accept if it builds a direct relationship worth developing.';
+    } else {
+      level = 'no'; title = 'Pass on this one';
+      detail = 'Offered $' + offered + ' does not cover mileage ($' + mileageCost.toFixed(2) + ') plus a reasonable fee. Net would be $' + net.toFixed(2) + '.';
+    }
+
+    let html = '<div class="card">';
+    html += '<p class="card-title">Results</p>';
+    html += '<div class="metrics">';
+    html += '<div class="metric"><p class="m-label">Round trip miles</p><p class="m-val">' + Math.round(roundTrip) + '</p></div>';
+    html += '<div class="metric"><p class="m-label">Mileage cost</p><p class="m-val">$' + mileageCost.toFixed(2) + '</p></div>';
+    html += '<div class="metric"><p class="m-label">Standard rate' + (afterHours ? ' + AH' : '') + '</p><p class="m-val">$' + adjStandard + '</p></div>';
+    html += '<div class="metric"><p class="m-label">Net after mileage</p><p class="m-val">$' + net.toFixed(2) + '</p></div>';
+    html += '</div>';
+    html += '<div class="verdict ' + level + '"><p class="v-title">' + title + '</p><p class="v-detail">' + detail + '</p></div>';
+    if (offered < adjStandard) {
+      html += '<div class="note">Minimum you should accept: <strong>$' + minAccept + '</strong>, covers mileage plus 80% of your standard rate.</div>';
+    }
+    if (rural && ruralExtra > 0) {
+      html += '<div class="note">Rural surcharge: <strong>+$' + ruralExtra.toFixed(2) + '</strong> for ' + Math.round(oneWay - 30) + ' miles over the 30-mile threshold.</div>';
+    }
+    html += '</div>';
+
+    document.getElementById('results').innerHTML = html;
+    document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+</script>
+</body>
+</html>
